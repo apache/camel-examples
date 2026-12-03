@@ -144,11 +144,11 @@ Number of Examples: 73 (0 deprecated)
 
 | link:ftp/README.adoc[FTP] (ftp) | File | An example for showing Camel FTP integration
 
-| link:minio/README.adoc[Minio] (minio) | File | (Deprecated) An example for showing Camel using MinIO Component
+| link:minio/README.adoc[Minio] (minio) | File | An example for showing Camel using MinIO Component (Deprecated)
 
 | link:kamelet/README.adoc[Kamelet] (kamelet) | Kamelet | How to use Kamelets
 
-| link:kamelet-chucknorris/README.adoc[Kamelet Chucknorris] (kamelet-chucknorris) | Kamelet | How easy it is to create your own Kamelets
+| link:kamelet-chucknorris/README.adoc[Kamelet Chucknorris] (kamelet-chucknorris) | Kamelet | How easy it is to use a Kamelet in your Camel application
 
 | link:kamelet-main/README.adoc[Kamelet Main] (kamelet-main) | Kamelet | How to easily run Kamelets
 
