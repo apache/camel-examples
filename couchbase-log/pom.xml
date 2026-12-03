@@ -30,7 +30,7 @@
 
     <artifactId>camel-example-main-couchbase</artifactId>
     <packaging>jar</packaging>
-    <name>Camel :: Example :: Main :: Couchbase</name>
+    <name>Camel :: Example :: Couchbase</name>
     <description>An example for showing standalone Camel with Couchbase</description>
 
     <properties>
