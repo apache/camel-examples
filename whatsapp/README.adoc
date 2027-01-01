@@ -12,9 +12,9 @@ $ mvn compile exec:java
 
 === Custom chat and authorization token
 
-You can specify your "phone number id", "authorization token", "recipient phone number" and "webhook verify token" in "application.properties" file.
+You can specify your "phone number id", "authorization token", "recipient phone number", "webhook verify token" and "webhook secret" (the app secret of the Meta app dashboard) in "application.properties" file.
 
-In order to use the webhook and configure it on whatsapp-business interface you can use https://ngrok.com/  in order to expose your localhost to the internet, by default the webhook is exposed on /camel-whatsapp/webhook
+In order to use the webhook and configure it on whatsapp-business interface you can use https://ngrok.com/  in order to expose your localhost to the internet, by default the webhook is exposed on port 8080 (`camel.server.port` in "application.properties") at /camel-whatsapp/webhook
 
 To configure the webhook on whatsapp-business, you can follow this guide https://developers.facebook.com/docs/whatsapp/cloud-api/guides/set-up-webhooks.
 

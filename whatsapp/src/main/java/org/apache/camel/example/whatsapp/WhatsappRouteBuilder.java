@@ -24,14 +24,12 @@ public class WhatsappRouteBuilder extends RouteBuilder {
 
     @Override
     public void configure() {
-        restConfiguration().port(8080);
-
         // Send custom message
         from("direct:start")
             .toF("whatsapp:%s/?authorizationToken=%s", Application.PHONE_NUMBER_ID, Application.AUTHORIZATION_TOKEN);
 
         // Echo to a message sent from the number
-        fromF("webhook:whatsapp:%s?authorizationToken=%s&webhookVerifyToken=%s", Application.PHONE_NUMBER_ID, Application.AUTHORIZATION_TOKEN, Application.WEBHOOK_VERIFY_TOKEN)
+        fromF("webhook:whatsapp:%s?authorizationToken=%s&webhookVerifyToken=%s&webhookSecret=RAW(%s)&webhookComponentName=platform-http", Application.PHONE_NUMBER_ID, Application.AUTHORIZATION_TOKEN, Application.WEBHOOK_VERIFY_TOKEN, Application.WEBHOOK_SECRET)
             .log("${body}")
             .choice().when().jsonpath("$.entry[0].changes[0].value.messages", true)
             .setHeader("CamelWhatsappBody").jsonpath("$.entry[0].changes[0].value.messages[0].text.body")

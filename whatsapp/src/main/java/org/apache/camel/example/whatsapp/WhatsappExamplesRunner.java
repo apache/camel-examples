@@ -16,24 +16,24 @@
  */
 package org.apache.camel.example.whatsapp;
 
-import org.apache.camel.CamelContext;
-import org.apache.camel.StartupListener;
 import org.apache.camel.component.whatsapp.model.TextMessage;
 import org.apache.camel.component.whatsapp.model.TextMessageRequest;
+import org.apache.camel.main.BaseMainSupport;
+import org.apache.camel.main.MainListenerSupport;
 
-public class WhatsappExamplesRunner implements StartupListener {
+public class WhatsappExamplesRunner extends MainListenerSupport {
     
     private static final String CAMEL_EMOJI = "\uD83D\uDC2B";
 
     @Override
-    public void onCamelContextStarted(CamelContext context, boolean alreadyStarted) throws Exception {
+    public void afterStart(BaseMainSupport main) {
         // Send message to whatsapp
         TextMessageRequest request = new TextMessageRequest();
         request.setTo(Application.RECIPIENT_PHONE_NUMBER);
         request.setText(new TextMessage());
         request.getText().setBody("This is an auto-generated message from Camel " + CAMEL_EMOJI);
         
-        context.createProducerTemplate().requestBody("direct:start", request);
+        main.getCamelContext().createProducerTemplate().requestBody("direct:start", request);
     }
 }
 
