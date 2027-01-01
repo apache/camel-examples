@@ -20,8 +20,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.Properties;
 
-import org.apache.camel.CamelContext;
-import org.apache.camel.impl.DefaultCamelContext;
+import org.apache.camel.main.Main;
 
 public final class Application {
 
@@ -29,6 +28,7 @@ public final class Application {
     public static final String PHONE_NUMBER_ID;
     public static final String RECIPIENT_PHONE_NUMBER;
     public static final String WEBHOOK_VERIFY_TOKEN;
+    public static final String WEBHOOK_SECRET;
 
     static {
         Properties properties = new Properties();
@@ -43,6 +43,7 @@ public final class Application {
         PHONE_NUMBER_ID = properties.getProperty("phoneNumberId");
         RECIPIENT_PHONE_NUMBER = properties.getProperty("recipientPhoneNumber");
         WEBHOOK_VERIFY_TOKEN = properties.getProperty("webhookVerifyToken");
+        WEBHOOK_SECRET = properties.getProperty("webhookSecret");
     }
 
     private Application() {
@@ -50,13 +51,10 @@ public final class Application {
     }
 
     public static void main(String[] args) throws Exception {
-        try (CamelContext context = new DefaultCamelContext()) {
-            context.start();
-
-            context.addRoutes(new WhatsappRouteBuilder());
-            context.addStartupListener(new WhatsappExamplesRunner());
-            
-            Thread.sleep(6000000);
-        }
+        // the HTTP server for the webhook is configured in application.properties
+        Main main = new Main();
+        main.configure().addRoutesBuilder(new WhatsappRouteBuilder());
+        main.addMainListener(new WhatsappExamplesRunner());
+        main.run(args);
     }
 }
